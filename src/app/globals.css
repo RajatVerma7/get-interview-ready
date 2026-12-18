@@ -140,3 +140,13 @@
 
 /* Thin scrollbars */
 .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+
+/* Visual lesson player */
+@keyframes vl-pop { from { opacity: 0; transform: translate(-50%, -50%) scale(0.85); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.vl-pop { opacity: 0; animation: vl-pop 0.35s ease-out forwards; }
+@keyframes vl-draw { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+.vl-edge { animation: vl-fade 0.6s ease-out; }
+@keyframes vl-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .vl-pop, .vl-edge { animation: none; opacity: 1; }
+}

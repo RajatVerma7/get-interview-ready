@@ -139,3 +139,78 @@ export const exercise = (
   week: number,
   data: ExerciseBody,
 ): ItemDef => ({ id, title, kind: "exercise", level, week, body: { type: "exercise", data } });
+
+/* ───────────────────────── Visual lessons ───────────────────────── */
+
+export type VKind =
+  | "client" | "server" | "db" | "cache" | "queue" | "lb" | "cdn" | "dns" | "gateway"
+  | "service" | "worker" | "lock" | "clock" | "user" | "box" | "topic" | "consumer" | "region";
+
+export type VTone = "default" | "accent" | "ok" | "warn" | "bad" | "dim" | "violet";
+
+export interface VNode {
+  id: string;
+  kind: VKind;
+  label: string;
+  /** Stage coordinates of the node centre (stage is 960 × 400). */
+  x: number;
+  y: number;
+  sub?: string;
+  tone?: VTone;
+  /** Small chips stacked inside the node (cache keys, partitions, rows…). */
+  rows?: string[];
+  badge?: string;
+  w?: number;
+  /** Draw a red cross / dashed outline: the node is failing. */
+  down?: boolean;
+}
+
+export interface VEdge {
+  from: string;
+  to: string;
+  label?: string;
+  dashed?: boolean;
+  tone?: VTone;
+  /** Draw without an arrow head. */
+  plain?: boolean;
+}
+
+export interface VFlow {
+  /** Node ids the packet travels through, in order. */
+  path: string[];
+  label?: string;
+  tone?: VTone;
+  /** Start time in seconds within the scene loop. */
+  at?: number;
+  /** Seconds the trip takes (default 1.6). */
+  dur?: number;
+}
+
+export interface VZone { x: number; y: number; w: number; h: number; label: string; tone?: VTone }
+export interface VNote { x: number; y: number; text: string; tone?: VTone }
+
+export interface VScene {
+  title: string;
+  /** 1–3 short sentences. Inline markdown allowed. */
+  text: string;
+  nodes: VNode[];
+  edges?: VEdge[];
+  flows?: VFlow[];
+  zones?: VZone[];
+  notes?: VNote[];
+  /** One-line takeaway shown under the narration. */
+  key?: string;
+}
+
+export interface VisualLessonDef {
+  /** Learning item id this lesson belongs to. */
+  id: string;
+  /** Why this matters, one line. */
+  hook: string;
+  scenes: VScene[];
+  recap: string[];
+  mistakes: string[];
+  /** How to say it in an interview (2–4 sentences). */
+  interview: string;
+  sources: Resource[];
+}

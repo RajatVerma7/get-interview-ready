@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+import { VISUAL_LESSONS } from "../src/content/visual/index.ts";
+import { ITEM_BY_ID } from "../src/content/index.ts";
+
+describe("visual lessons", () => {
+  it("each lesson maps to a real learning item, once", () => {
+    const seen = new Set<string>();
+    for (const v of VISUAL_LESSONS) {
+      expect(ITEM_BY_ID.has(v.id), v.id).toBe(true);
+      expect(seen.has(v.id), `duplicate ${v.id}`).toBe(false);
+      seen.add(v.id);
+    }
+  });
+
+  it("scenes reference only nodes they declare and stay on stage", () => {
+    for (const v of VISUAL_LESSONS) {
+      expect(v.scenes.length).toBeGreaterThanOrEqual(4);
+      expect(v.sources.length).toBeGreaterThan(0);
+      for (const [i, s] of v.scenes.entries()) {
+        const ids = new Set(s.nodes.map((n) => n.id));
+        expect(ids.size, `${v.id}#${i} duplicate node ids`).toBe(s.nodes.length);
+        for (const e of s.edges ?? []) {
+          expect(ids.has(e.from) && ids.has(e.to), `${v.id}#${i} edge ${e.from}->${e.to}`).toBe(true);
+        }
+        for (const f of s.flows ?? []) {
+          for (const id of f.path) expect(ids.has(id), `${v.id}#${i} flow node ${id}`).toBe(true);
+          expect(f.path.length).toBeGreaterThanOrEqual(2);
+        }
+        for (const n of s.nodes) {
+          const w = n.w ?? 150;
+          expect(n.x - w / 2 >= 0 && n.x + w / 2 <= 960, `${v.id}#${i} ${n.id} x`).toBe(true);
+          expect(n.y >= 20 && n.y <= 380, `${v.id}#${i} ${n.id} y`).toBe(true);
+        }
+      }
+      for (const s of v.sources) expect(s.url.startsWith("http")).toBe(true);
+    }
+  });
+
+  it("nodes in a scene don't overlap", () => {
+    const box = (n: { x: number; y: number; w?: number; rows?: string[]; sub?: string }) => {
+      const w = n.w ?? 150;
+      const h = n.rows?.length ? 48 + n.rows.length * 20 : n.sub ? 54 : 44;
+      return { l: n.x - w / 2, r: n.x + w / 2, t: n.y - h / 2, b: n.y + h / 2 };
+    };
+    for (const v of VISUAL_LESSONS) {
+      for (const [i, s] of v.scenes.entries()) {
+        for (let a = 0; a < s.nodes.length; a++) {
+          for (let b = a + 1; b < s.nodes.length; b++) {
+            const A = box(s.nodes[a]);
+            const B = box(s.nodes[b]);
+            const overlap = A.l < B.r + 8 && B.l < A.r + 8 && A.t < B.b + 6 && B.t < A.b + 6;
+            expect(overlap, `${v.id}#${i}: ${s.nodes[a].id} overlaps ${s.nodes[b].id}`).toBe(false);
+          }
+        }
+      }
+    }
+  });
+});

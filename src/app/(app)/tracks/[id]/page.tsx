@@ -2,9 +2,10 @@
 import * as React from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { BookmarkCheck, ChevronDown, ExternalLink, Search } from "lucide-react";
+import { BookmarkCheck, ChevronDown, ExternalLink, PlayCircle, Search } from "lucide-react";
 import { useData } from "@/lib/store";
 import { TRACK_BY_ID, REDIS_LAB_URL } from "@/content";
+import { VISUAL_BY_ITEM } from "@/content/visual";
 import { itemStats } from "@/lib/logic/tracks";
 import { normalizeTitle } from "@/lib/logic/normalize";
 import type { ItemLevel, ItemStatus } from "@/lib/types";
@@ -112,6 +113,7 @@ export default function TrackPage() {
                       <li key={i.id}>
                         <Link href={`/learn/${i.id}`} className="flex flex-wrap items-center gap-2 px-4 py-2 hover:bg-muted/40">
                           <span className="min-w-0 flex-1 truncate text-sm">{i.title}</span>
+                          {VISUAL_BY_ITEM.has(i.id) ? <span className="inline-flex items-center gap-1 rounded bg-accent-soft px-1.5 py-0.5 text-[11px] font-medium text-accent"><PlayCircle className="size-3" />Visual</span> : null}
                           {dueIds.has(i.id) ? <Badge tone="warning">revision due</Badge> : null}
                           {bm.has(i.id) ? <BookmarkCheck className="size-3.5 text-accent" /> : null}
                           <Badge tone="outline">{KIND_LABEL[i.kind]}</Badge>
