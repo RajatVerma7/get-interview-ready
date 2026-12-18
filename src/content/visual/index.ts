@@ -1,3 +1,6 @@
+import { LLD_JAVA_1 } from "./lld-java-1.ts";
+import { LLD_JAVA_2 } from "./lld-java-2.ts";
+import { LLD_JAVA_3 } from "./lld-java-3.ts";
 import type { VisualLessonDef } from "../schema.ts";
 import { NETWORKING_VISUALS } from "./hld-networking.ts";
 import { CACHING_VISUALS } from "./caching.ts";
@@ -16,7 +19,7 @@ import { LLD_OOP_2 } from "./lld-oop-2.ts";
 import { LLD_OOP_3 } from "./lld-oop-3.ts";
 
 const ALL: VisualLessonDef[] = [
-  ...LLD_OOP_1, ...LLD_OOP_2, ...LLD_OOP_3,
+  ...LLD_OOP_1, ...LLD_OOP_2, ...LLD_OOP_3, ...LLD_JAVA_1, ...LLD_JAVA_2, ...LLD_JAVA_3,
   HLD_DESIGN_FRAMEWORK, ...FUNDAMENTALS_1, ...FUNDAMENTALS_2, ...FUNDAMENTALS_3, ...NETWORKING_VISUALS,
   ...CACHING_VISUALS, ...DATA_VISUALS, ...RESILIENCE_VISUALS,
   ...SD_BEGINNER_1, ...SD_BEGINNER_2,

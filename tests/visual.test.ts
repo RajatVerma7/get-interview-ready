@@ -74,14 +74,14 @@ describe("visual lesson coverage", () => {
   it("covers all of LLD Phase 1 and HLD Phase 1 lessons", async () => {
     const { ALL_ITEMS } = await import("../src/content/index.ts");
     const ids = new Set(VISUAL_LESSONS.map((v) => v.id));
-    const phase1 = ALL_ITEMS.filter((i) => (i.moduleId === "lld-oop" || i.moduleId === "hld-fundamentals") && i.kind === "lesson");
+    const phase1 = ALL_ITEMS.filter((i) => (i.moduleId === "lld-oop" || i.moduleId === "lld-java" || i.moduleId === "hld-fundamentals") && i.kind === "lesson");
     expect(phase1.length).toBeGreaterThan(20);
     for (const i of phase1) expect(ids.has(i.id), `missing visual for ${i.id}`).toBe(true);
   });
 
   it("LLD lessons show code and every lesson in those phases has 3+ examples", () => {
     for (const v of VISUAL_LESSONS) {
-      if (v.id.startsWith("lld-oop-") && !v.id.includes("uml")) {
+      if ((v.id.startsWith("lld-oop-") || v.id.startsWith("lld-java-")) && !v.id.includes("uml")) {
         expect(v.scenes.some((s) => s.code), `${v.id} has no code`).toBe(true);
       }
       if (!v.id.startsWith("sd-")) {

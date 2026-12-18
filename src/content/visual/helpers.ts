@@ -2,7 +2,7 @@ import type { VEdge, VFlow, VKind, VNode } from "../schema.ts";
 
 /** Node shorthand: n("lb", "lb", "Load balancer", 330, 200, { sub: "L7" }). */
 export const n = (id: string, kind: VKind, label: string, x: number, y: number, o: Partial<VNode> = {}): VNode => ({
-  id, kind, label, x, y, w: autoWidth(label), ...o,
+  id, kind, label, x, y, ...o, w: Math.max(o.w ?? 0, autoWidth(label)),
 });
 
 /** Wide enough for the label on one line (12.5px semibold + icon + padding), never under 150. */
