@@ -1,10 +1,10 @@
 "use client";
 import * as React from "react";
 import {
-  AlertTriangle, BookOpen, Box, ChevronLeft, ChevronRight, Clock, Cog, Cpu, Database, ExternalLink, Globe, Layers,
+  AlertTriangle, BookOpen, Lightbulb, Target, Sparkles, Briefcase, Box, ChevronLeft, ChevronRight, Clock, Cog, Cpu, Database, ExternalLink, Globe, Layers,
   ListOrdered, Lock, MapPin, Mic, Monitor, Pause, Play, RotateCcw, Server, Shield, Signpost, Split, User, Zap,
 } from "lucide-react";
-import type { VEdge, VFlow, VKind, VNode, VScene, VTone, VisualLessonDef } from "@/content/schema";
+import type { VEdge, VFlow, VKind, VNode, VScene, VTone, VisualIntro, VisualLessonDef } from "@/content/schema";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "./markdown";
 import { Section } from "./page";
@@ -297,6 +297,52 @@ function NodeBox({ n, visible }: { n: VNode; visible: boolean }) {
   );
 }
 
+/* ───────────────────────── Start here ───────────────────────── */
+
+function StartHere({ intro }: { intro: VisualIntro }) {
+  return (
+    <section className="rounded-xl border bg-surface p-4 shadow-card sm:p-5" aria-labelledby="start-here">
+      <div className="flex items-center gap-2">
+        <span className="rounded bg-accent-soft px-1.5 py-0.5 text-xs font-semibold text-accent">Start here</span>
+        <h2 id="start-here" className="text-sm font-medium text-muted-foreground">New to this? Read this first — 2 minutes.</h2>
+      </div>
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        <div>
+          <h3 className="flex items-center gap-1.5 text-sm font-semibold"><Lightbulb className="size-4 text-accent" />What is it?</h3>
+          <Markdown className="mt-1 text-sm leading-relaxed [&_p]:my-0">{intro.what}</Markdown>
+        </div>
+        <div>
+          <h3 className="flex items-center gap-1.5 text-sm font-semibold"><Target className="size-4 text-danger" />The problem it solves</h3>
+          <Markdown className="mt-1 text-sm leading-relaxed [&_p]:my-0">{intro.problem}</Markdown>
+        </div>
+        <div className="rounded-lg border-l-2 border-mastered bg-mastered/5 px-3 py-2">
+          <h3 className="flex items-center gap-1.5 text-sm font-semibold"><Sparkles className="size-4 text-mastered" />Think of it like…</h3>
+          <Markdown className="mt-1 text-sm leading-relaxed [&_p]:my-0">{intro.analogy}</Markdown>
+        </div>
+        <div>
+          <h3 className="flex items-center gap-1.5 text-sm font-semibold"><Briefcase className="size-4 text-success" />Where it&apos;s used</h3>
+          <ul className="mt-1 space-y-1 text-sm">
+            {intro.useCases.map((u, i) => (
+              <li key={i} className="flex gap-2"><span className="mt-2 size-1 shrink-0 rounded-full bg-success" /><Markdown className="[&_p]:my-0">{u}</Markdown></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="mt-4">
+        <h3 className="text-sm font-semibold">Words you&apos;ll see</h3>
+        <dl className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {intro.terms.map((t) => (
+            <div key={t.term} className="rounded-md border bg-background px-2.5 py-1.5">
+              <dt className="text-[13px] font-semibold">{t.term}</dt>
+              <dd className="text-xs leading-snug text-muted-foreground"><Markdown className="[&_p]:my-0">{t.meaning}</Markdown></dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 /* ───────────────────────── Player ───────────────────────── */
 
 function sceneSeconds(scene: VScene) {
@@ -351,10 +397,11 @@ export function VisualLesson({ lesson }: { lesson: VisualLessonDef }) {
 
   return (
     <div className="space-y-4">
+      {lesson.intro ? <StartHere intro={lesson.intro} /> : null}
       <div className="rounded-xl border bg-surface p-3 shadow-card sm:p-4" tabIndex={0} onKeyDown={onKey} aria-label="Visual lesson. Use left and right arrow keys to change step, space to play or pause.">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <span className="rounded bg-accent-soft px-1.5 py-0.5 font-semibold text-accent">Visual lesson</span>
+            <span className="rounded bg-accent-soft px-1.5 py-0.5 font-semibold text-accent">See it work</span>
             <span>{lesson.hook}</span>
           </div>
         </div>

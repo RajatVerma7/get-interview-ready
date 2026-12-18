@@ -56,3 +56,16 @@ describe("visual lessons", () => {
     }
   });
 });
+
+describe("visual lesson intros", () => {
+  it("every visual lesson has a complete beginner intro", () => {
+    for (const v of VISUAL_LESSONS) {
+      expect(v.intro, `${v.id} intro`).toBeTruthy();
+      expect(v.intro!.what.length).toBeGreaterThan(80);
+      expect(v.intro!.problem.length).toBeGreaterThan(80);
+      expect(v.intro!.analogy.length).toBeGreaterThan(40);
+      expect(v.intro!.useCases.length).toBeGreaterThanOrEqual(3);
+      expect(v.intro!.terms.length).toBeGreaterThanOrEqual(4);
+    }
+  });
+});

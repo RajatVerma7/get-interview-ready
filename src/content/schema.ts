@@ -202,9 +202,24 @@ export interface VScene {
   key?: string;
 }
 
+/** Beginner-first introduction shown before the animation. */
+export interface VisualIntro {
+  /** What it is, in plain words (2–3 sentences, no jargon). */
+  what: string;
+  /** The concrete problem it solves — a short story. */
+  problem: string;
+  /** Everyday comparison. */
+  analogy: string;
+  /** Where you meet it in real products. */
+  useCases: string[];
+  /** Terms used in the lesson, each explained in one line. */
+  terms: { term: string; meaning: string }[];
+}
+
 export interface VisualLessonDef {
   /** Learning item id this lesson belongs to. */
   id: string;
+  intro?: VisualIntro;
   /** Why this matters, one line. */
   hook: string;
   scenes: VScene[];
