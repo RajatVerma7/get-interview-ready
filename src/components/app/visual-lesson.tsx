@@ -428,15 +428,15 @@ export function VisualLesson({ lesson }: { lesson: VisualLessonDef }) {
           </div>
           <div className="flex items-center gap-1.5 md:flex-col md:items-end">
             <div className="flex items-center gap-1">
-              <Button size="icon" variant="secondary" onClick={() => go(idx - 1)} disabled={idx === 0} aria-label="Previous step"><ChevronLeft /></Button>
+              <Button size="icon" variant="secondary" onClick={() => go(idx - 1)} disabled={idx === 0} aria-label="Previous animation step"><ChevronLeft /></Button>
               {done && !playing ? (
                 <Button size="icon" variant="secondary" onClick={() => { go(0); setPlaying(true); }} aria-label="Replay"><RotateCcw /></Button>
               ) : (
                 <Button size="icon" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Play"}>{playing ? <Pause /> : <Play />}</Button>
               )}
-              <Button size="icon" variant="secondary" onClick={() => go(idx + 1)} disabled={done} aria-label="Next step"><ChevronRight /></Button>
+              <Button size="icon" variant="secondary" onClick={() => go(idx + 1)} disabled={done} aria-label="Next animation step"><ChevronRight /></Button>
             </div>
-            <div className="flex flex-wrap gap-1" role="tablist" aria-label="Steps">
+            <div className="flex flex-wrap gap-1" role="tablist" aria-label="Animation steps">
               {lesson.scenes.map((s, i) => (
                 <button
                   key={i}

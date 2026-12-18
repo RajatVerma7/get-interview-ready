@@ -7,8 +7,10 @@ import { INTROS } from "./intros.ts";
 import { FUNDAMENTALS_1 } from "./hld-fundamentals-1.ts";
 import { FUNDAMENTALS_2 } from "./hld-fundamentals-2.ts";
 import { FUNDAMENTALS_3 } from "./hld-fundamentals-3.ts";
+import { SD_BEGINNER_1 } from "./sd-beginner-1.ts";
+import { SD_BEGINNER_2 } from "./sd-beginner-2.ts";
 
-export const VISUAL_LESSONS: VisualLessonDef[] = [...FUNDAMENTALS_1, ...FUNDAMENTALS_2, ...FUNDAMENTALS_3, ...NETWORKING_VISUALS, ...CACHING_VISUALS, ...DATA_VISUALS, ...RESILIENCE_VISUALS].map((v) => ({
+export const VISUAL_LESSONS: VisualLessonDef[] = [...SD_BEGINNER_1, ...SD_BEGINNER_2, ...FUNDAMENTALS_1, ...FUNDAMENTALS_2, ...FUNDAMENTALS_3, ...NETWORKING_VISUALS, ...CACHING_VISUALS, ...DATA_VISUALS, ...RESILIENCE_VISUALS].map((v) => ({
   ...v,
   intro: v.intro ?? INTROS[v.id],
 }));
