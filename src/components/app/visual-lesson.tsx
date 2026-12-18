@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import {
-  AlertTriangle, BookOpen, Lightbulb, Target, Sparkles, Briefcase, Box, ChevronLeft, ChevronRight, Clock, Cog, Cpu, Database, ExternalLink, Globe, Layers,
+  AlertTriangle, BookOpen, Lightbulb, Target, Sparkles, Briefcase, Braces, CircleDot, FileCode2, Globe2, Box, ChevronLeft, ChevronRight, Clock, Cog, Cpu, Database, ExternalLink, Globe, Layers,
   ListOrdered, Lock, MapPin, Mic, Monitor, Pause, Play, RotateCcw, Server, Shield, Signpost, Split, User, Zap,
 } from "lucide-react";
 import type { VEdge, VFlow, VKind, VNode, VScene, VTone, VisualIntro, VisualLessonDef } from "@/content/schema";
@@ -19,7 +19,7 @@ const MIN_SCALE = 0.62;
 const ICONS: Record<VKind, React.ComponentType<{ className?: string }>> = {
   client: Monitor, user: User, server: Server, db: Database, cache: Zap, queue: Layers, lb: Split, cdn: Globe,
   dns: Signpost, gateway: Shield, service: Box, worker: Cog, lock: Lock, clock: Clock, box: Box, topic: ListOrdered,
-  consumer: Cpu, region: MapPin,
+  consumer: Cpu, region: MapPin, class: FileCode2, interface: Braces, object: CircleDot,
 };
 
 const NODE_TONE: Record<VTone, string> = {
@@ -293,7 +293,44 @@ function NodeBox({ n, visible }: { n: VNode; visible: boolean }) {
         {n.badge ? <span className="absolute -right-2 -top-2 rounded-full border bg-background px-1.5 text-[10px] font-semibold">{n.badge}</span> : null}
         {n.down ? <span className="absolute -right-2 -top-2 flex size-5 items-center justify-center rounded-full bg-danger text-[11px] font-bold text-background">✕</span> : null}
       </div>
+      {n.lifeline ? (
+        <div aria-hidden className="absolute left-1/2 border-l-2 border-dashed border-border-strong" style={{ top: h + 2, height: Math.max(0, STAGE_H - (n.y + h / 2) - 12) }} />
+      ) : null}
     </div>
+  );
+}
+
+/* ───────────────────────── Code ───────────────────────── */
+
+const JAVA_KEYWORDS = new Set(("abstract boolean break byte case catch char class continue default do double else enum extends final finally float for if implements import instanceof int interface long new null package private protected public return short static super switch synchronized this throw throws try void volatile while var record sealed permits true false String List Map Set Optional").split(" "));
+
+/** Tiny Java-ish highlighter: comments, strings, keywords, annotations. */
+function highlight(line: string): React.ReactNode[] {
+  const out: React.ReactNode[] = [];
+  const re = /(\/\/.*$)|("(?:[^"\\]|\\.)*")|(@\w+)|(\b[A-Za-z_]\w*\b)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let i = 0;
+  while ((m = re.exec(line))) {
+    if (m.index > last) out.push(line.slice(last, m.index));
+    const [tok] = m;
+    if (m[1]) out.push(<span key={i++} className="text-muted-foreground italic">{tok}</span>);
+    else if (m[2]) out.push(<span key={i++} className="text-success">{tok}</span>);
+    else if (m[3]) out.push(<span key={i++} className="text-warning">{tok}</span>);
+    else if (JAVA_KEYWORDS.has(tok)) out.push(<span key={i++} className="text-mastered">{tok}</span>);
+    else if (/^[A-Z]/.test(tok)) out.push(<span key={i++} className="text-accent">{tok}</span>);
+    else out.push(tok);
+    last = m.index + tok.length;
+  }
+  if (last < line.length) out.push(line.slice(last));
+  return out;
+}
+
+export function CodeBlock({ code, className }: { code: string; className?: string }) {
+  return (
+    <pre className={cn("overflow-x-auto rounded-md border bg-background p-3 font-mono text-[12.5px] leading-relaxed", className)}>
+      <code>{code.split("\n").map((l, i) => <div key={i}>{highlight(l)}{l === "" ? "\u00a0" : null}</div>)}</code>
+    </pre>
   );
 }
 
@@ -419,6 +456,7 @@ export function VisualLesson({ lesson }: { lesson: VisualLessonDef }) {
             <div className="text-xs font-medium text-muted-foreground">Step {idx + 1} of {total}</div>
             <h3 className="mt-0.5 text-base font-semibold">{scene.title}</h3>
             <Markdown className="mt-1 text-sm leading-relaxed [&_p]:my-0">{scene.text}</Markdown>
+            {scene.code ? <CodeBlock code={scene.code} className="mt-2" /> : null}
             {scene.key ? (
               <div className="mt-2 flex gap-2 rounded-md border-l-2 border-accent bg-accent-soft/60 px-3 py-1.5 text-sm">
                 <span className="shrink-0 font-semibold text-accent">Key idea</span>
@@ -453,6 +491,19 @@ export function VisualLesson({ lesson }: { lesson: VisualLessonDef }) {
         </div>
       </div>
 
+      {lesson.examples?.length ? (
+        <Section title="Real-world examples" description="The same idea in situations you'll actually meet.">
+          <div className="grid gap-3 lg:grid-cols-2">
+            {lesson.examples.map((ex, i) => (
+              <div key={i} className="rounded-lg border bg-background p-3">
+                <div className="flex items-center gap-1.5 text-sm font-semibold"><Globe2 className="size-4 text-accent" />{ex.title}</div>
+                <Markdown className="mt-1 text-sm leading-relaxed [&_p]:my-0">{ex.text}</Markdown>
+                {ex.code ? <CodeBlock code={ex.code} className="mt-2" /> : null}
+              </div>
+            ))}
+          </div>
+        </Section>
+      ) : null}
       <div className="grid gap-4 md:grid-cols-2">
         <Section title="Recap">
           <ul className="space-y-1.5 text-sm">

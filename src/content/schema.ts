@@ -144,7 +144,8 @@ export const exercise = (
 
 export type VKind =
   | "client" | "server" | "db" | "cache" | "queue" | "lb" | "cdn" | "dns" | "gateway"
-  | "service" | "worker" | "lock" | "clock" | "user" | "box" | "topic" | "consumer" | "region";
+  | "service" | "worker" | "lock" | "clock" | "user" | "box" | "topic" | "consumer" | "region"
+  | "class" | "interface" | "object";
 
 export type VTone = "default" | "accent" | "ok" | "warn" | "bad" | "dim" | "violet";
 
@@ -163,6 +164,8 @@ export interface VNode {
   w?: number;
   /** Draw a red cross / dashed outline: the node is failing. */
   down?: boolean;
+  /** Draw a dashed vertical lifeline under the node (sequence diagrams). */
+  lifeline?: boolean;
 }
 
 export interface VEdge {
@@ -200,6 +203,8 @@ export interface VScene {
   notes?: VNote[];
   /** One-line takeaway shown under the narration. */
   key?: string;
+  /** Optional Java (or pseudo) code shown with this step. */
+  code?: string;
 }
 
 /** Beginner-first introduction shown before the animation. */
@@ -227,5 +232,7 @@ export interface VisualLessonDef {
   mistakes: string[];
   /** How to say it in an interview (2–4 sentences). */
   interview: string;
+  /** Extra worked, real-world examples. */
+  examples?: { title: string; text: string; code?: string }[];
   sources: Resource[];
 }
