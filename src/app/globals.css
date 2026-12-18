@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Design tokens ─────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: oklch(0.985 0.002 260);
+  --foreground: oklch(0.2 0.01 260);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.97 0.003 260);
+  --muted: oklch(0.955 0.004 260);
+  --muted-foreground: oklch(0.5 0.012 260);
+  --border: oklch(0.91 0.005 260);
+  --border-strong: oklch(0.85 0.006 260);
+  --ring: oklch(0.6 0.16 268);
+  --accent: oklch(0.56 0.17 268);
+  --accent-foreground: oklch(0.99 0 0);
+  --accent-soft: oklch(0.95 0.03 268);
+  --easy: oklch(0.6 0.13 160);
+  --medium: oklch(0.68 0.14 75);
+  --hard: oklch(0.6 0.18 20);
+  --success: oklch(0.6 0.13 160);
+  --warning: oklch(0.7 0.14 75);
+  --danger: oklch(0.6 0.2 25);
+  --info: oklch(0.62 0.12 235);
+  --mastered: oklch(0.6 0.17 300);
+  --shadow: 0 1px 2px oklch(0 0 0 / 0.05), 0 1px 1px oklch(0 0 0 / 0.03);
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --grid: oklch(0.92 0.004 260);
+}
+
+.dark {
+  --background: oklch(0.155 0.004 270);
+  --foreground: oklch(0.94 0.004 270);
+  --surface: oklch(0.185 0.005 270);
+  --surface-2: oklch(0.21 0.006 270);
+  --muted: oklch(0.23 0.006 270);
+  --muted-foreground: oklch(0.66 0.01 270);
+  --border: oklch(0.27 0.006 270);
+  --border-strong: oklch(0.33 0.008 270);
+  --ring: oklch(0.68 0.15 268);
+  --accent: oklch(0.68 0.15 268);
+  --accent-foreground: oklch(0.15 0.01 270);
+  --accent-soft: oklch(0.26 0.04 268);
+  --easy: oklch(0.74 0.13 160);
+  --medium: oklch(0.8 0.13 80);
+  --hard: oklch(0.7 0.16 20);
+  --success: oklch(0.74 0.13 160);
+  --warning: oklch(0.8 0.13 80);
+  --danger: oklch(0.68 0.18 25);
+  --info: oklch(0.74 0.11 235);
+  --mastered: oklch(0.74 0.14 300);
+  --shadow: 0 1px 2px oklch(0 0 0 / 0.4);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --grid: oklch(0.26 0.006 270);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-easy: var(--easy);
+  --color-medium: var(--medium);
+  --color-hard: var(--hard);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-mastered: var(--mastered);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --shadow-card: var(--shadow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Markdown rendering for notes and lesson bodies */
+.prose-notes {
+  @apply text-sm leading-relaxed text-foreground;
 }
+.prose-notes h1,
+.prose-notes h2,
+.prose-notes h3 {
+  @apply mt-4 mb-2 font-semibold;
+}
+.prose-notes h1 { @apply text-lg; }
+.prose-notes h2 { @apply text-base; }
+.prose-notes p { @apply my-2; }
+.prose-notes ul { @apply my-2 list-disc pl-5; }
+.prose-notes ol { @apply my-2 list-decimal pl-5; }
+.prose-notes li { @apply my-0.5; }
+.prose-notes a { @apply text-accent underline underline-offset-2; }
+.prose-notes code {
+  @apply rounded bg-muted px-1 py-0.5 font-mono text-[0.85em];
+}
+.prose-notes pre {
+  @apply my-3 overflow-x-auto rounded-md border bg-surface-2 p-3 text-xs leading-relaxed;
+}
+.prose-notes pre code { @apply bg-transparent p-0; }
+.prose-notes blockquote { @apply border-l-2 pl-3 text-muted-foreground; }
+.prose-notes table { @apply my-3 w-full text-left text-xs; }
+.prose-notes th, .prose-notes td { @apply border px-2 py-1; }
+.prose-notes strong { @apply font-semibold; }
+
+/* Thin scrollbars */
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
