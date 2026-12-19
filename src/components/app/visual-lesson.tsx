@@ -7,6 +7,7 @@ import {
 import type { VEdge, VFlow, VKind, VNode, VScene, VTone, VisualIntro, VisualLessonDef } from "@/content/schema";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "./markdown";
+import { LessonQuiz, TryFirst } from "./lesson-practice";
 import { Section } from "./page";
 import { cn } from "@/lib/utils";
 
@@ -435,6 +436,7 @@ export function VisualLesson({ lesson }: { lesson: VisualLessonDef }) {
   return (
     <div className="space-y-4">
       {lesson.intro ? <StartHere intro={lesson.intro} /> : null}
+      {lesson.practice ? <TryFirst lessonId={lesson.id} practice={lesson.practice} /> : null}
       <div className="rounded-xl border bg-surface p-3 shadow-card sm:p-4" tabIndex={0} onKeyDown={onKey} aria-label="Visual lesson. Use left and right arrow keys to change step, space to play or pause.">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
@@ -504,6 +506,7 @@ export function VisualLesson({ lesson }: { lesson: VisualLessonDef }) {
           </div>
         </Section>
       ) : null}
+      {lesson.practice ? <LessonQuiz lessonId={lesson.id} practice={lesson.practice} /> : null}
       <div className="grid gap-4 md:grid-cols-2">
         <Section title="Recap">
           <ul className="space-y-1.5 text-sm">

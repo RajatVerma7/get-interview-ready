@@ -90,3 +90,34 @@ describe("visual lesson coverage", () => {
     }
   });
 });
+
+describe("lesson practice", () => {
+  it("every visual lesson has a try-first prompt and a 4+ question quiz", async () => {
+    const { PRACTICE } = await import("../src/content/practice/index.ts");
+    const ids = new Set(VISUAL_LESSONS.map((v) => v.id));
+    for (const id of Object.keys(PRACTICE)) expect(ids.has(id), `practice for unknown lesson ${id}`).toBe(true);
+    for (const v of VISUAL_LESSONS) {
+      const p = v.practice;
+      expect(p, `${v.id} has no practice`).toBeTruthy();
+      expect(p!.tryFirst.prompt.length > 30 && p!.tryFirst.answer.length > 40 && p!.tryFirst.hints.length >= 1, `${v.id} try-first`).toBe(true);
+      expect(p!.quiz.length, `${v.id} quiz size`).toBeGreaterThanOrEqual(4);
+      for (const q of p!.quiz) {
+        expect(q.options.length, `${v.id}: ${q.q}`).toBeGreaterThanOrEqual(3);
+        expect(new Set(q.options).size, `${v.id} duplicate options`).toBe(q.options.length);
+        expect(q.answer >= 0 && q.answer < q.options.length, `${v.id} answer index`).toBe(true);
+        expect(q.why.length).toBeGreaterThan(20);
+      }
+    }
+  });
+
+  it("shuffling keeps the correct option and spreads answer positions", async () => {
+    const { shuffleQuestion } = await import("../src/content/practice/index.ts");
+    const q = { q: "x", options: ["a", "b", "c", "d"], answer: 1, why: "because it is b" };
+    const s = shuffleQuestion(q, "seed");
+    expect(s.options[s.answer]).toBe("b");
+    const counts = [0, 0, 0, 0];
+    for (const v of VISUAL_LESSONS) for (const qq of v.practice!.quiz) if (qq.options.length === 4) counts[qq.answer]++;
+    const total = counts.reduce((a, b) => a + b, 0);
+    for (const c of counts) expect(c / total).toBeLessThan(0.4);
+  });
+});

@@ -2,6 +2,7 @@ import { LLD_JAVA_1 } from "./lld-java-1.ts";
 import { LLD_JAVA_2 } from "./lld-java-2.ts";
 import { LLD_JAVA_3 } from "./lld-java-3.ts";
 import type { VisualLessonDef } from "../schema.ts";
+import { PRACTICE } from "../practice/index.ts";
 import { NETWORKING_VISUALS } from "./hld-networking.ts";
 import { CACHING_VISUALS } from "./caching.ts";
 import { DATA_VISUALS } from "./data.ts";
@@ -30,6 +31,7 @@ export const VISUAL_LESSONS: VisualLessonDef[] = ALL.map((v) => ({
   ...v,
   intro: v.intro ?? INTROS[v.id],
   examples: [...(v.examples ?? []), ...(HLD_EXAMPLES[v.id] ?? [])],
+  practice: v.practice ?? PRACTICE[v.id],
 }));
 
 export const VISUAL_BY_ITEM: Map<string, VisualLessonDef> = new Map(VISUAL_LESSONS.map((v) => [v.id, v]));

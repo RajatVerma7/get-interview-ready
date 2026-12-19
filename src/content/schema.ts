@@ -235,4 +235,21 @@ export interface VisualLessonDef {
   /** Extra worked, real-world examples. */
   examples?: { title: string; text: string; code?: string }[];
   sources: Resource[];
+  /** Active-recall practice: a design-it-first prompt and a short quiz. */
+  practice?: LessonPractice;
+}
+
+export interface QuizQuestion {
+  q: string;
+  options: string[];
+  /** Index of the correct option. */
+  answer: number;
+  /** Why the right answer is right (and the tempting wrong one is wrong). */
+  why: string;
+}
+
+export interface LessonPractice {
+  /** Shown before the animation: think it through first. */
+  tryFirst: { prompt: string; hints: string[]; answer: string };
+  quiz: QuizQuestion[];
 }
