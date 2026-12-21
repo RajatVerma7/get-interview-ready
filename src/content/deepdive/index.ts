@@ -3,6 +3,8 @@ import { DESIGN_PATTERN_DIVES } from "./design-patterns.ts";
 import { CREATIONAL_DIVES } from "./dp-creational.ts";
 import { STRUCTURAL_DIVES } from "./dp-structural.ts";
 import { BEHAVIORAL_DIVES } from "./dp-behavioral.ts";
+import { LLD_CASE_STUDIES_1 } from "./lld-case-studies-1.ts";
+import { LLD_CASE_STUDIES_2 } from "./lld-case-studies-2.ts";
 
 /** The planned Design Patterns deep-dive curriculum, in teaching order.
  *  `done` flips to true as each chapter's full deep dive ships. */
@@ -29,7 +31,7 @@ export const DESIGN_PATTERNS_CURRICULUM: { id: string; title: string; group: str
   { id: "dp-mediator", title: "Mediator", group: "Behavioral", done: true },
 ];
 
-const ALL: DeepDive[] = [...DESIGN_PATTERN_DIVES, ...CREATIONAL_DIVES, ...STRUCTURAL_DIVES, ...BEHAVIORAL_DIVES];
+const ALL: DeepDive[] = [...DESIGN_PATTERN_DIVES, ...CREATIONAL_DIVES, ...STRUCTURAL_DIVES, ...BEHAVIORAL_DIVES, ...LLD_CASE_STUDIES_1, ...LLD_CASE_STUDIES_2];
 
 export const DEEP_DIVE_BY_ITEM = new Map<string, DeepDive>(ALL.map((d) => [d.id, d]));
 export const DEEP_DIVES = ALL;
