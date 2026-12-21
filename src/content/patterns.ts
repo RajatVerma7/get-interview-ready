@@ -388,7 +388,36 @@ final class SimpleChatRoom implements ChatRoom {
 
 const resources = [{ title: "Refactoring.Guru — Design Patterns catalogue", url: "https://refactoring.guru/design-patterns/catalog" }];
 
+const foundations: ItemDef[] = [
+  {
+    id: "dp-foundations",
+    title: "Foundations of Design Patterns",
+    kind: "lesson",
+    level: "Beginner",
+    week: 1,
+    body: {
+      type: "lesson",
+      data: {
+        summary: "Start here. What design patterns are (and are not), the three families, how they embody SOLID, and — crucially — when NOT to use them. Open the deep dive above for the full chapter.",
+        points: [
+          "A pattern is a named, reusable *solution shape* to a recurring OO design problem — not code you copy.",
+          "Three families: Creational (make objects), Structural (arrange objects), Behavioral (objects collaborate).",
+          "Patterns embody two maxims: program to an interface, and favour composition over inheritance.",
+          "Over-using patterns (pattern-itis) adds indirection and harms readability — apply them when real variation exists, not before.",
+          "Modern Java (lambdas) and Spring (DI) already implement several patterns for you.",
+        ],
+        checks: [
+          "Can you classify a pattern into the right family from its intent?",
+          "Can you name the symptom that each common pattern treats?",
+          "Can you argue *against* introducing a pattern using YAGNI?",
+        ],
+      },
+    },
+  },
+];
+
 const modules: ModuleDef[] = [
+  { id: "dp-intro", name: "Foundations", description: "What patterns are, the three families, and when not to use them — read before any individual pattern.", resources, items: foundations },
   { id: "dp-creational", name: "Creational Patterns", description: "How objects get created — decoupling clients from concrete classes.", resources, items: creational },
   { id: "dp-structural", name: "Structural Patterns", description: "How classes and objects compose into larger structures.", resources, items: structural },
   { id: "dp-behavioral", name: "Behavioral Patterns", description: "How objects communicate and divide responsibilities.", resources, items: behavioral },

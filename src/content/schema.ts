@@ -253,3 +253,49 @@ export interface LessonPractice {
   tryFirst: { prompt: string; hints: string[]; answer: string };
   quiz: QuizQuestion[];
 }
+
+/* ───────────── Deep-dive layer (SDE2 textbook depth) ───────────── */
+
+export type DeepBlock =
+  | { kind: "prose"; md: string }
+  | { kind: "code"; caption?: string; code: string }
+  | { kind: "diagram"; caption?: string; uml: PatternBody["uml"]; height?: number }
+  | { kind: "callout"; tone?: "info" | "warn" | "danger" | "success"; title?: string; md: string }
+  | { kind: "trace"; caption?: string; steps: string[] };
+
+export interface DeepSection {
+  /** Short heading shown in the chapter's contents and as the section title. */
+  heading: string;
+  blocks: DeepBlock[];
+}
+
+export interface DeepExercise {
+  level: "Understand" | "Implement" | "Debug" | "Refactor" | "Optimize" | "Design";
+  prompt: string;
+  hint?: string;
+  solution: string;
+}
+
+export interface DeepQA {
+  q: string;
+  /** What an SDE2-level answer sounds like. */
+  a: string;
+  /** Optional: what separates an SDE2 answer from an SDE1 one here. */
+  bar?: string;
+}
+
+export interface DeepDive {
+  /** Matches an item id (e.g. "dp-strategy") or a foundations id. */
+  id: string;
+  title: string;
+  /** Rough reading time in minutes. */
+  minutes: number;
+  /** One line: what this chapter makes you able to do. */
+  goal: string;
+  prereqs?: string[];
+  sections: DeepSection[];
+  outcomes: { explain: string[]; implement: string[]; gaps: string[] };
+  exercises: DeepExercise[];
+  interview: DeepQA[];
+  references: Resource[];
+}

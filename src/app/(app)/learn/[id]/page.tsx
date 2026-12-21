@@ -4,7 +4,9 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { ITEM_BY_ID, MODULE_BY_ID, TRACK_BY_ID, ALL_ITEMS, DESIGN_ROADMAP } from "@/content";
 import { VISUAL_BY_ITEM } from "@/content/visual";
+import { DEEP_DIVE_BY_ITEM } from "@/content/deepdive";
 import { VisualLesson } from "@/components/app/visual-lesson";
+import { DeepDiveView } from "@/components/app/deep-dive";
 import type { ExerciseBody, LessonBody, LldBody, PatternBody, ResourceBody, SdBody } from "@/content/schema";
 import { EmptyState, PageHeader, Section } from "@/components/app/page";
 import { LevelBadge } from "@/components/app/badges";
@@ -27,6 +29,7 @@ export default function LearnItemPage() {
   const next = siblings[idx + 1];
   const b = item.body;
   const visual = VISUAL_BY_ITEM.get(item.id);
+  const deepDive = DEEP_DIVE_BY_ITEM.get(item.id);
   return (
     <div>
       <Link href={`/tracks/${track.id}`} className="mb-3 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"><ArrowLeft className="size-3" /> {track.name}</Link>
@@ -37,11 +40,10 @@ export default function LearnItemPage() {
       />
       <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0">
-          {visual ? (
-            <>
-              <VisualLesson key={visual.id} lesson={visual} />
-              <h2 className="mb-3 mt-8 border-t pt-6 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Quick revision notes</h2>
-            </>
+          {visual ? <VisualLesson key={visual.id} lesson={visual} /> : null}
+          {deepDive ? <DeepDiveView dive={deepDive} /> : null}
+          {visual || deepDive ? (
+            <h2 className="mb-3 mt-8 border-t pt-6 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Quick revision notes</h2>
           ) : null}
           {b.type === "lesson" ? <LessonView itemId={item.id} data={b.data as LessonBody} /> : null}
           {b.type === "pattern" ? <PatternView itemId={item.id} data={b.data as PatternBody} /> : null}
