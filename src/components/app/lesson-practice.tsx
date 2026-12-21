@@ -108,15 +108,30 @@ export function TryFirst({ lessonId, practice }: { lessonId: string; practice: L
 
 /* ───────────── Quiz ───────────── */
 
+/** Stable per-question option order, so the right answer isn't always in the same slot. Seeded by the question text, so server and client agree. */
+function optionOrder(q: QuizQuestion): number[] {
+  let h = 2166136261;
+  for (let i = 0; i < q.q.length; i++) h = Math.imul(h ^ q.q.charCodeAt(i), 16777619);
+  const order = q.options.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
+    const j = h % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
 function QuestionCard({ n, q, picked, onPick }: { n: number; q: QuizQuestion; picked: number | undefined; onPick: (i: number) => void }) {
   const answered = picked !== undefined;
   const correct = picked === q.answer;
+  const order = React.useMemo(() => optionOrder(q), [q]);
   return (
     <fieldset className="rounded-lg border bg-background p-3">
       <legend className="sr-only">Question {n}</legend>
       <Markdown className="text-sm font-medium [&_p]:my-0">{`${n}. ${q.q}`}</Markdown>
       <div className="mt-2 grid gap-1.5">
-        {q.options.map((opt, i) => {
+        {order.map((i) => {
+          const opt = q.options[i];
           const isAnswer = i === q.answer;
           const isPicked = i === picked;
           return (

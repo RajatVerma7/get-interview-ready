@@ -116,8 +116,8 @@ function QACard({ qa, n }: { qa: DeepQA; n: number }) {
   );
 }
 
-export function DeepDiveView({ dive }: { dive: DeepDive }) {
-  const [open, setOpen] = React.useState(true);
+export function DeepDiveView({ dive, defaultOpen = true, label = "Deep dive", hint }: { dive: DeepDive; defaultOpen?: boolean; label?: string; hint?: string }) {
+  const [open, setOpen] = React.useState(defaultOpen);
   return (
     <section className="mt-8 scroll-mt-20 rounded-2xl border-2 border-accent/30 bg-card shadow-card" id="deep-dive">
       <button
@@ -129,8 +129,9 @@ export function DeepDiveView({ dive }: { dive: DeepDive }) {
         <span className="flex items-center gap-3">
           <GraduationCap className="size-5 text-accent" />
           <span>
-            <span className="flex items-center gap-2 text-sm font-semibold">Deep dive <span className="rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-accent-foreground">SDE2</span></span>
+            <span className="flex items-center gap-2 text-sm font-semibold">{label} <span className="rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-accent-foreground">SDE2</span></span>
             <span className="mt-0.5 block text-xs text-muted-foreground">{dive.goal}</span>
+            {hint && !open ? <span className="mt-1 block text-xs font-medium text-accent">{hint}</span> : null}
           </span>
         </span>
         <span className="flex items-center gap-3 text-xs text-muted-foreground">
