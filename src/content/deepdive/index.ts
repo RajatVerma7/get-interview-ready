@@ -8,6 +8,9 @@ import { LLD_CASE_STUDIES_2 } from "./lld-case-studies-2.ts";
 import { LLD_CASE_STUDIES_3 } from "./lld-case-studies-3.ts";
 import { LLD_CASE_STUDIES_4 } from "./lld-case-studies-4.ts";
 import { LLD_CASE_STUDIES_5 } from "./lld-case-studies-5.ts";
+import { HLD_DB_DIVES_1 } from "./hld-db-1.ts";
+import { HLD_DB_DIVES_2 } from "./hld-db-2.ts";
+import { HLD_DB_DIVES_3 } from "./hld-db-3.ts";
 
 /** The planned Design Patterns deep-dive curriculum, in teaching order.
  *  `done` flips to true as each chapter's full deep dive ships. */
@@ -34,7 +37,7 @@ export const DESIGN_PATTERNS_CURRICULUM: { id: string; title: string; group: str
   { id: "dp-mediator", title: "Mediator", group: "Behavioral", done: true },
 ];
 
-const ALL: DeepDive[] = [...DESIGN_PATTERN_DIVES, ...CREATIONAL_DIVES, ...STRUCTURAL_DIVES, ...BEHAVIORAL_DIVES, ...LLD_CASE_STUDIES_1, ...LLD_CASE_STUDIES_2, ...LLD_CASE_STUDIES_3, ...LLD_CASE_STUDIES_4, ...LLD_CASE_STUDIES_5];
+const ALL: DeepDive[] = [...DESIGN_PATTERN_DIVES, ...CREATIONAL_DIVES, ...STRUCTURAL_DIVES, ...BEHAVIORAL_DIVES, ...LLD_CASE_STUDIES_1, ...LLD_CASE_STUDIES_2, ...LLD_CASE_STUDIES_3, ...LLD_CASE_STUDIES_4, ...LLD_CASE_STUDIES_5, ...HLD_DB_DIVES_1, ...HLD_DB_DIVES_2, ...HLD_DB_DIVES_3];
 
 export const DEEP_DIVE_BY_ITEM = new Map<string, DeepDive>(ALL.map((d) => [d.id, d]));
 export const DEEP_DIVES = ALL;
