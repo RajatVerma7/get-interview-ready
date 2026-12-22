@@ -42,20 +42,22 @@ export default function LearnItemPage() {
         <div className="min-w-0">
           {visual ? <VisualLesson key={visual.id} lesson={visual} /> : null}
           {deepDive ? (
-            item.kind === "design_problem" ? (
+            item.kind === "design_problem" || item.kind === "exercise" ? (
               <DeepDiveView
                 key={deepDive.id}
                 dive={deepDive}
                 defaultOpen={false}
                 label="Worked solution"
-                hint="Try the problem yourself in the workspace below first, then open this to compare. Click to open."
+                hint={item.kind === "exercise"
+                  ? "Try the exercise yourself using the steps below first, then open this to compare. Click to open."
+                  : "Try the problem yourself in the workspace below first, then open this to compare. Click to open."}
               />
             ) : (
               <DeepDiveView key={deepDive.id} dive={deepDive} />
             )
           ) : null}
           {visual || deepDive ? (
-            <h2 className="mb-3 mt-8 border-t pt-6 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{item.kind === "design_problem" ? "Workspace and quick reference" : "Quick revision notes"}</h2>
+            <h2 className="mb-3 mt-8 border-t pt-6 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{item.kind === "design_problem" ? "Workspace and quick reference" : item.kind === "exercise" ? "Exercise steps" : "Quick revision notes"}</h2>
           ) : null}
           {b.type === "lesson" ? <LessonView itemId={item.id} data={b.data as LessonBody} /> : null}
           {b.type === "pattern" ? <PatternView itemId={item.id} data={b.data as PatternBody} /> : null}
