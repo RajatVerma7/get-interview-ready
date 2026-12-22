@@ -18,6 +18,9 @@ import { REDIS_DIVES_1 } from "./redis-1.ts";
 import { REDIS_DIVES_2 } from "./redis-2.ts";
 import { REDIS_DIVES_3 } from "./redis-3.ts";
 import { REDIS_DIVES_4 } from "./redis-4.ts";
+import { REL_DIVES_1 } from "./rel-1.ts";
+import { REL_DIVES_2 } from "./rel-2.ts";
+import { REL_DIVES_3, SPECIALIZED_DIVES } from "./rel-3.ts";
 
 /** The planned Design Patterns deep-dive curriculum, in teaching order.
  *  `done` flips to true as each chapter's full deep dive ships. */
@@ -44,7 +47,7 @@ export const DESIGN_PATTERNS_CURRICULUM: { id: string; title: string; group: str
   { id: "dp-mediator", title: "Mediator", group: "Behavioral", done: true },
 ];
 
-const ALL: DeepDive[] = [...DESIGN_PATTERN_DIVES, ...CREATIONAL_DIVES, ...STRUCTURAL_DIVES, ...BEHAVIORAL_DIVES, ...LLD_CASE_STUDIES_1, ...LLD_CASE_STUDIES_2, ...LLD_CASE_STUDIES_3, ...LLD_CASE_STUDIES_4, ...LLD_CASE_STUDIES_5, ...HLD_DB_DIVES_1, ...HLD_DB_DIVES_2, ...HLD_DB_DIVES_3, ...KAFKA_DIVES_1, ...KAFKA_DIVES_2, ...MESSAGING_DIVES, ...REDIS_DIVES_1, ...REDIS_DIVES_2, ...REDIS_DIVES_3, ...REDIS_DIVES_4];
+const ALL: DeepDive[] = [...DESIGN_PATTERN_DIVES, ...CREATIONAL_DIVES, ...STRUCTURAL_DIVES, ...BEHAVIORAL_DIVES, ...LLD_CASE_STUDIES_1, ...LLD_CASE_STUDIES_2, ...LLD_CASE_STUDIES_3, ...LLD_CASE_STUDIES_4, ...LLD_CASE_STUDIES_5, ...HLD_DB_DIVES_1, ...HLD_DB_DIVES_2, ...HLD_DB_DIVES_3, ...KAFKA_DIVES_1, ...KAFKA_DIVES_2, ...MESSAGING_DIVES, ...REDIS_DIVES_1, ...REDIS_DIVES_2, ...REDIS_DIVES_3, ...REDIS_DIVES_4, ...REL_DIVES_1, ...REL_DIVES_2, ...REL_DIVES_3, ...SPECIALIZED_DIVES];
 
 export const DEEP_DIVE_BY_ITEM = new Map<string, DeepDive>(ALL.map((d) => [d.id, d]));
 export const DEEP_DIVES = ALL;
