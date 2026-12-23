@@ -1,0 +1,249 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:02.050
+Hi, hello, and welcome!
+
+2
+00:00:02.050 --> 00:00:04.762
+Today, we're going to design a parking lot.
+
+3
+00:00:04.762 --> 00:00:09.177
+It's one of the most popular low level design questions in interviews.
+
+4
+00:00:09.177 --> 00:00:11.762
+So let's build it together, step by step.
+
+5
+00:00:13.267 --> 00:00:16.376
+First, let's pin down what it should actually do.
+
+6
+00:00:16.376 --> 00:00:18.153
+The lot has multiple floors.
+
+7
+00:00:18.153 --> 00:00:20.438
+Each floor has spots in three sizes:
+
+8
+00:00:20.438 --> 00:00:22.088
+small, compact, and large.
+
+9
+00:00:22.088 --> 00:00:25.389
+Vehicles come in at an entry gate, and get a ticket.
+
+10
+00:00:25.389 --> 00:00:28.371
+At the exit, they pay for how long they stayed.
+
+11
+00:00:28.371 --> 00:00:32.116
+And at any moment, we want to know how many spots are free.
+
+12
+00:00:33.600 --> 00:00:36.386
+Here's a neat trick for finding your classes.
+
+13
+00:00:36.386 --> 00:00:37.872
+Just look for the nouns.
+
+14
+00:00:37.872 --> 00:00:40.162
+A parking lot has floors, with spots.
+
+15
+00:00:40.162 --> 00:00:44.124
+A vehicle enters at a gate, gets a ticket, and pays at the exit.
+
+16
+00:00:44.124 --> 00:00:46.662
+Every one of those nouns becomes a class.
+
+17
+00:00:48.167 --> 00:00:49.698
+Now, let's connect them.
+
+18
+00:00:49.698 --> 00:00:53.716
+The parking lot owns its floors, and each floor owns its spots.
+
+19
+00:00:53.716 --> 00:00:55.821
+A spot holds at most one vehicle.
+
+20
+00:00:55.821 --> 00:00:59.648
+Vehicle is abstract, with bike, car, and truck extending it.
+
+21
+00:00:59.648 --> 00:01:03.858
+A ticket ties a vehicle to a spot, along with the time it came in.
+
+22
+00:01:03.858 --> 00:01:06.537
+And the gate is what issues those tickets.
+
+23
+00:01:08.033 --> 00:01:10.745
+So how do we know a vehicle fits a spot?
+
+24
+00:01:10.745 --> 00:01:13.729
+Give each vehicle type a matching spot type.
+
+25
+00:01:13.729 --> 00:01:15.491
+A bike needs a small spot.
+
+26
+00:01:15.491 --> 00:01:16.847
+A car needs compact.
+
+27
+00:01:16.847 --> 00:01:18.475
+And a truck needs large.
+
+28
+00:01:18.475 --> 00:01:21.119
+Then, can fit is just a one line check.
+
+29
+00:01:22.633 --> 00:01:24.448
+Which spot should we hand out?
+
+30
+00:01:24.448 --> 00:01:26.685
+That's a policy, and policies change.
+
+31
+00:01:26.685 --> 00:01:28.741
+So we hide it behind an interface.
+
+32
+00:01:28.741 --> 00:01:30.435
+That's the strategy pattern.
+
+33
+00:01:30.435 --> 00:01:33.700
+Nearest first picks the free spot closest to the gate.
+
+34
+00:01:33.700 --> 00:01:36.542
+Even spread picks the floor with the most room.
+
+35
+00:01:36.542 --> 00:01:40.171
+And swapping one for the other doesn't touch any other code.
+
+36
+00:01:41.667 --> 00:01:44.035
+Pricing works exactly the same way.
+
+37
+00:01:44.035 --> 00:01:47.959
+A pricing strategy takes a ticket, and returns the amount.
+
+38
+00:01:47.959 --> 00:01:50.260
+Here, a car stays from ten to one.
+
+39
+00:01:50.260 --> 00:01:51.545
+That's three hours.
+
+40
+00:01:51.545 --> 00:01:55.199
+At forty rupees an hour, it pays a hundred and twenty.
+
+41
+00:01:55.199 --> 00:01:56.890
+Want a weekend flat rate?
+
+42
+00:01:56.890 --> 00:01:58.514
+Just add a new strategy.
+
+43
+00:01:60.000 --> 00:02:02.083
+Let's walk through the whole flow.
+
+44
+00:02:02.083 --> 00:02:04.043
+A car arrives at the entry gate.
+
+45
+00:02:04.043 --> 00:02:09.066
+The allocator finds a spot, the spot gets marked as taken, and a ticket is issued.
+
+46
+00:02:09.066 --> 00:02:15.375
+Some time later, at the exit gate, we work out the price, take the payment, and free up the spot again.
+
+47
+00:02:16.867 --> 00:02:19.433
+Now, here's the part interviewers love.
+
+48
+00:02:19.433 --> 00:02:25.486
+Two cars pull in at two different gates, at the same moment, and there's only one spot left.
+
+49
+00:02:25.486 --> 00:02:27.328
+Both of them see it as free.
+
+50
+00:02:27.328 --> 00:02:28.908
+That's a race condition.
+
+51
+00:02:28.908 --> 00:02:29.434
+The fix?
+
+52
+00:02:29.434 --> 00:02:32.592
+Claim the spot atomically, with compare and set.
+
+53
+00:02:32.592 --> 00:02:33.777
+Only one car wins.
+
+54
+00:02:33.777 --> 00:02:36.343
+The other one just tries the next spot.
+
+55
+00:02:36.343 --> 00:02:42.330
+And if you're running many servers, use a database row lock, or a Redis SET NX.
+
+56
+00:02:43.833 --> 00:02:44.662
+Let's recap.
+
+57
+00:02:44.662 --> 00:02:46.113
+Nouns become classes.
+
+58
+00:02:46.113 --> 00:02:48.946
+Strategies handle allocation and pricing.
+
+59
+00:02:48.946 --> 00:02:50.949
+Spots are claimed atomically.
+
+60
+00:02:50.949 --> 00:02:55.647
+And new vehicles or pricing rules plug in without touching old code.
+
+61
+00:02:55.647 --> 00:02:57.029
+That's it for today.
+
+62
+00:02:57.029 --> 00:02:59.585
+Thanks so much for watching, and bye!
