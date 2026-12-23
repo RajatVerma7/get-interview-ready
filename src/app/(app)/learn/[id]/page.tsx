@@ -6,6 +6,8 @@ import { ITEM_BY_ID, MODULE_BY_ID, TRACK_BY_ID, ALL_ITEMS, DESIGN_ROADMAP } from
 import { VISUAL_BY_ITEM } from "@/content/visual";
 import { DEEP_DIVE_BY_ITEM } from "@/content/deepdive";
 import { VisualLesson } from "@/components/app/visual-lesson";
+import { VideoLesson } from "@/components/app/video-lesson";
+import { VIDEO_BY_ITEM } from "@/content/videos";
 import { DeepDiveView } from "@/components/app/deep-dive";
 import type { ExerciseBody, LessonBody, LldBody, PatternBody, ResourceBody, SdBody } from "@/content/schema";
 import { EmptyState, PageHeader, Section } from "@/components/app/page";
@@ -30,6 +32,7 @@ export default function LearnItemPage() {
   const b = item.body;
   const visual = VISUAL_BY_ITEM.get(item.id);
   const deepDive = DEEP_DIVE_BY_ITEM.get(item.id);
+  const video = VIDEO_BY_ITEM.get(item.id);
   return (
     <div>
       <Link href={`/tracks/${track.id}`} className="mb-3 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"><ArrowLeft className="size-3" /> {track.name}</Link>
@@ -40,6 +43,7 @@ export default function LearnItemPage() {
       />
       <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0">
+          {video ? <VideoLesson key={video.id} video={video} /> : null}
           {visual ? <VisualLesson key={visual.id} lesson={visual} /> : null}
           {deepDive ? (
             item.kind === "design_problem" || item.kind === "exercise" ? (
@@ -56,7 +60,7 @@ export default function LearnItemPage() {
               <DeepDiveView key={deepDive.id} dive={deepDive} />
             )
           ) : null}
-          {visual || deepDive ? (
+          {visual || deepDive || video ? (
             <h2 className="mb-3 mt-8 border-t pt-6 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{item.kind === "design_problem" ? "Workspace and quick reference" : item.kind === "exercise" ? "Exercise steps" : "Quick revision notes"}</h2>
           ) : null}
           {b.type === "lesson" ? <LessonView itemId={item.id} data={b.data as LessonBody} /> : null}
